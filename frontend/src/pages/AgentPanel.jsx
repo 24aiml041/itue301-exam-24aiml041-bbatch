@@ -1,0 +1,1 @@
+export default function AgentPanel(){return <section><span className="eyebrow">OPERATIONS</span><h1>Agent panel</h1><div className="panel"><h2>Parcel status updates</h2><p>Delivery agents manage the next stage of parcel journeys using the protected status API.</p></div></section>;}
