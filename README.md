@@ -39,12 +39,12 @@ GET /hubs caches MongoDB results in node-cache for 60 seconds. PATCH /hubs/:id i
 
 | Trial | MISS (ms) | HIT (ms) |
 |---|---:|---:|
-| 1 | Pending | Pending |
-| 2 | Pending | Pending |
-| 3 | Pending | Pending |
-| Average | Pending | Pending |
+| 1 | 76 | 5 |
+| 2 | 32 | 2 |
+| 3 | 3 | 2 |
+| Average | 37.00 | 3.00 |
 
-Interpretation pending actual Postman measurements.
+Measured average HIT latency was 91.89% lower than MISS (37 ms vs 3 ms), demonstrating the benefit of avoiding repeated database queries. Trial 1 is screenshot-verified; trials 2 and 3 were reported by the student from Postman.
 
 With three backend instances, each node-cache holds a separate copy; invalidating one leaves stale data on the others. Replace it with shared Redis and coordinated invalidation.
 An in-process EventEmitter cannot deliver events to other instances and pending work disappears on process failure.
@@ -54,4 +54,6 @@ Externalizing cache and background work keeps API instances stateless and interc
 Parcel booking emits parcel-booked after persistence; a listener simulates notification with a two-second timer. The HTTP response does not await the listener.
 
 ## Verification
-Student has demonstrated successful login, parcel creation, parcel list, correct charges and cancellation. Remaining API cases and performance measurements require testing.
+Student has demonstrated successful login, parcel creation, parcel list, correct charges and cancellation. Additional evidence: Postman booking HTTP 201 (60 ms, 2/2 assertions), duplicate email HTTP 409 (164 ms, 1/1 assertion), cache MISS/HIT (2/2 assertions each), authorized hub PATCH HTTP 200 (31 ms), and saved Parcel documents in Compass. Notification start 09:45:29.672 UTC, POST 201 logged at 54.38 ms, notification done 09:45:31.673 UTC (2.001 s). Network evidence uses Chrome's 3G preset. The entire Postman collection was not independently verified; remaining cases include ownership, invalid weight, and sequential status transitions.
+
+Repository naming: actual suffix is bbatch rather than B; faculty approval is not confirmed.
