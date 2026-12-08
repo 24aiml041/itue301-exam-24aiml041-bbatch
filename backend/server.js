@@ -2,6 +2,7 @@ require('dotenv').config();
 const express=require('express');
 const cors=require('cors');
 const mongoose=require('mongoose');
+require('./listeners/notificationListener');
 const app=express();
 app.use(require('./middleware/requestLogger'));
 app.use(cors({origin:['http://localhost:5173','http://localhost:4173'],exposedHeaders:['X-Cache']}));
